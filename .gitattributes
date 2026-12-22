@@ -1,0 +1,2 @@
+# Keep Git from changing line endings inside PDF files.
+*.pdf binary
