@@ -131,3 +131,7 @@ python -m pytest
 ```
 
 To create the sample files again: `python make_samples.py`
+
+## License
+
+MIT, see [LICENSE](LICENSE).
