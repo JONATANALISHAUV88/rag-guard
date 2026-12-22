@@ -215,7 +215,8 @@ def build_report(path: Path, findings: list) -> dict:
 
 
 # ---------- CLI ----------
-def scan_file(path: Path) -> dict:
+def scan_file(path) -> dict:
+    path = Path(path)
     if path.suffix.lower() != ".pdf":
         return build_report(path, [_error("unsupported", "only PDF is supported")])
     raw_text, hidden = scan_pdf(path)

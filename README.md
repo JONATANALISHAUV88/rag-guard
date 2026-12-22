@@ -53,23 +53,52 @@ same mode. Use `--fail-on medium` if you do not expect scanned files.
 ```
 git clone https://github.com/JONATANALISHAUV88/rag-guard.git
 cd rag-guard
-pip install -r requirements.txt
+pip install -e .
 ```
+
+This installs the `rag-guard` command and the `rag_guard` Python module.
 
 ## Usage
 
 ```
-python rag_guard.py file.pdf
-python rag_guard.py samples
-python rag_guard.py samples --format json
-python rag_guard.py samples --fail-on medium
+rag-guard file.pdf
+rag-guard samples
+rag-guard samples --format json
+rag-guard samples --fail-on medium
 ```
+
+`python rag_guard.py file.pdf` also works.
 
 `--fail-on` is `none`, `medium` or `high` (default: `high`).
 
 JSON output is one object for a single file, and a list for several files.
 
-To create the sample files again: `python make_samples.py`
+## Use in Python
+
+```python
+from rag_guard import scan_file
+
+report = scan_file("file.pdf")
+if report["severity"] in ("clean", "low"):
+    print("OK to ingest")
+else:
+    print("Blocked:", report["severity"], report["findings"])
+```
+
+Severity is `clean`, `low`, `medium`, `high` or `error`.
+
+## Use with LangChain
+
+[examples/langchain_ingest.py](examples/langchain_ingest.py) scans each PDF
+and creates LangChain documents only from files that pass:
+
+```
+pip install langchain-core
+python examples/langchain_ingest.py file1.pdf file2.pdf
+```
+
+This also skips files that contain PII. Change the condition in the example if
+you only want to block hidden text.
 
 ## Exit codes
 
@@ -93,3 +122,12 @@ To create the sample files again: `python make_samples.py`
   embedded form objects
 - white text on a dark photo is reported as hidden
 - the report prints the PII it finds in full, so treat the output as sensitive
+
+## Development
+
+```
+pip install -e ".[dev]"
+python -m pytest
+```
+
+To create the sample files again: `python make_samples.py`
